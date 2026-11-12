@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102d29">
+<title>Жеке кабинет | Shanyraq Booking</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#102d29;--green:#245447;--gold:#d8b876;--cream:#f8f6f0;--ink:#19352e;--muted:#74827b;--line:#e3e9e3}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Manrope,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}[hidden]{display:none!important}
+header{background:var(--dark);color:white}.nav{max-width:1200px;margin:auto;min-height:76px;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font:700 24px 'Playfair Display',Georgia,serif;white-space:nowrap}.logo span{color:var(--gold)}.nav-right{display:flex;align-items:center;gap:10px}.langset{background:#ffffff1b;padding:4px;border-radius:12px;display:flex}.lang{border:0;background:transparent;color:white;border-radius:9px;padding:9px 12px;font-weight:800}.lang.active{background:var(--gold);color:var(--dark)}.back{border:1px solid #ffffff50;border-radius:10px;padding:10px 13px;font-size:12px}
+.hero{background:linear-gradient(110deg,#102d29,#27604e);color:white;padding:52px 22px 88px}.hero-inner{max-width:1200px;margin:auto}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font:700 clamp(35px,5vw,58px)/1.15 'Playfair Display',Georgia,serif;margin:17px 0}.hero p{color:#cbdcd2;font-size:14px;overflow-wrap:anywhere}.shell{max-width:1200px;margin:-44px auto 70px;padding:0 22px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}.side,.panel{background:white;border-radius:20px;box-shadow:0 12px 35px #102d2910}.side{padding:18px;position:sticky;top:20px}.tab{width:100%;border:0;background:transparent;border-radius:12px;padding:15px;text-align:left;color:var(--ink);font-weight:800;margin:3px 0}.tab.active{background:var(--dark);color:white}.panel{padding:28px;margin-bottom:20px}.panel h2{font:700 29px 'Playfair Display',Georgia,serif;margin:0 0 12px}.sub{color:var(--muted);font-size:13px;line-height:1.8}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}.stat{background:#f3f6f1;border-radius:14px;padding:20px}.stat strong{display:block;font-size:29px;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}.entry{border:1px solid var(--line);padding:18px;border-radius:14px;margin:12px 0}.entry h3{margin:0 0 8px}.photo-tools{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.photo-tools input{display:block;max-width:100%;margin:9px 0}.photo-tools button{margin-top:8px}.photo-grid{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.photo-grid img{width:112px;height:85px;object-fit:cover;border-radius:10px}.photo-hint{font-size:12px;color:var(--muted)}.entry p{margin:5px 0;color:var(--muted);font-size:13px}.pill{display:inline-block;border-radius:30px;padding:6px 11px;font-size:11px;font-weight:800;background:#fff3d8;color:#7e591d}.pill.approved,.pill.confirmed{background:#e0f4e6;color:#25643d}.pill.rejected,.pill.cancelled,.pill.suspended{background:#ffe8e5;color:#a13d34}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{margin:0 0 16px}.field.full{grid-column:1/-1}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:8px}.field input,.field textarea,.field select{width:100%;padding:13px;border:1px solid #d9e2dc;border-radius:11px;background:white;color:var(--ink);outline:0}.field input:focus,.field textarea:focus{border-color:var(--gold)}.gold{background:var(--gold);border:0;border-radius:11px;color:var(--dark);padding:14px 22px;font-weight:800}.outline{border:1px solid var(--line);background:white;border-radius:11px;padding:12px 18px;font-weight:800}.message{border-radius:12px;padding:13px;margin:14px 0;font-size:13px;line-height:1.6;background:#eef4ed}.message.error{background:#ffe9e5;color:#9d302b}.message.ok{background:#e6f6ea;color:#25663c}.notice{background:#fff6e1;padding:14px;border-radius:12px;font-size:12px;line-height:1.8;margin-top:16px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}@media(max-width:750px){.shell{grid-template-columns:1fr}.side{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:5px}.stats{grid-template-columns:1fr 1fr}.nav{padding:12px}.logo{font-size:18px}.back{font-size:11px}.panel{padding:20px}}@media(max-width:470px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.hero{padding-bottom:75px}.nav-right{gap:5px}.lang{padding:8px}.back{padding:9px}}
+
+/* SHANYRAQ V3 premium polish */
+:root{--gold:#d8b876;--dark:#102d29}button,a,input,select,textarea{transition:box-shadow .2s ease,transform .2s ease,background .2s ease}button:hover:not(:disabled){transform:translateY(-1px)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d8b876;outline-offset:2px}.entry,.panel{box-shadow:0 14px 40px #102d2912}.amenity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px;margin:12px 0 20px}.amenity-choice{display:flex;gap:8px;align-items:center;border:1px solid #dbe6df;border-radius:12px;padding:12px;background:#f8faf7;font-size:13px;cursor:pointer}.amenity-choice:has(input:checked){background:#e6f1e9;border-color:#245447}.amenity-choice input{width:auto!important;accent-color:#245447}.manage-panel{margin-top:16px;padding:16px;border-radius:14px;background:#f5f8f4}.manage-panel input{padding:11px;border:1px solid #d9e2dc;border-radius:10px;max-width:100%}.manage-panel .actions{align-items:center}.contact-line{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.contact-line a{display:inline-flex;padding:10px 14px;border-radius:10px;background:#e8f1e9;color:#245447;font-weight:800;font-size:12px}.support-link{position:fixed;bottom:22px;right:22px;z-index:30;background:#102d29;color:#fff;border-radius:100px;padding:13px 19px;box-shadow:0 9px 35px #102d2950;font-size:13px;font-weight:800}</style>
+</head>
+<body>
+<header><div class="nav"><a class="logo" href="index.html">✦ SHANYRAQ<span>.</span></a><div class="nav-right"><div class="langset"><button class="lang" id="kz">KZ</button><button class="lang" id="ru">RU</button></div><a class="back" href="index.html" data-kk="← Басты бет" data-ru="← Главная">← Басты бет</a></div></div></header>
+<section class="hero"><div class="hero-inner"><div class="eyebrow">✦ SHANYRAQ BOOKING</div><h1 data-kk="Жеке кабинет" data-ru="Личный кабинет">Жеке кабинет</h1><p id="userGreeting" data-kk="Аккаунт тексерілуде..." data-ru="Проверяем аккаунт...">Аккаунт тексерілуде...</p></div></section>
+<div class="shell" id="app" hidden><aside class="side"><button class="tab active" data-view="overview" data-kk="⌂ Шолу" data-ru="⌂ Обзор">⌂ Шолу</button><button class="tab" data-view="profile" data-kk="👤 Профиль" data-ru="👤 Профиль">👤 Профиль</button><button class="tab" data-view="bookings" data-kk="📅 Брондауларым" data-ru="📅 Мои бронирования">📅 Брондауларым</button><button class="tab" data-view="incoming" data-kk="📨 Келген өтінімдер" data-ru="📨 Входящие заявки">📨 Келген өтінімдер</button><button class="tab" data-view="venues" data-kk="🏛️ Тойханаларым" data-ru="🏛️ Мои залы">🏛️ Тойханаларым</button><button class="tab" data-view="add" data-kk="＋ Тойхана қосу" data-ru="＋ Добавить зал">＋ Тойхана қосу</button><button class="tab" id="logout" data-kk="↪ Шығу" data-ru="↪ Выйти">↪ Шығу</button></aside><div>
+<section id="overview" class="panel view"><h2 data-kk="Қош келдіңіз!" data-ru="Добро пожаловать!">Қош келдіңіз!</h2><p class="sub" data-kk="Тойханаларыңыз бен брондауларыңызды бір жерден басқарыңыз." data-ru="Управляйте залами и бронированиями в одном месте.">Тойханаларыңыз бен брондауларыңызды бір жерден басқарыңыз.</p><div class="stats"><div class="stat"><strong id="venueCount">—</strong><span data-kk="Менің тойханаларым" data-ru="Мои залы">Менің тойханаларым</span></div><div class="stat"><strong id="bookingCount">—</strong><span data-kk="Брондауларым" data-ru="Мои бронирования">Брондауларым</span></div><div class="stat"><strong id="pendingCount">—</strong><span data-kk="Тексерілуде" data-ru="На проверке">Тексерілуде</span></div></div><div class="notice" data-kk="Жаңа тойханалар админ мақұлдағанша каталогта көрінбейді. Келген брондау өтінімдерін «Келген өтінімдер» бөлімінен басқарыңыз." data-ru="Новые залы не появятся в каталоге до одобрения администратором. Управляйте входящими заявками в разделе «Входящие заявки».">Жаңа тойханалар админ мақұлдағанша каталогта көрінбейді.</div></section>
+<section id="profile" class="panel view" hidden><h2 data-kk="Менің профилім" data-ru="Мой профиль">Менің профилім</h2><p class="sub" id="profileEmail"></p><form id="profileForm"><div class="field"><label data-kk="Аты-жөні" data-ru="Имя и фамилия">Аты-жөні</label><input id="fullName" maxlength="100" autocomplete="name"></div><div class="field"><label data-kk="Телефон" data-ru="Телефон">Телефон</label><input id="phone" type="tel" maxlength="25" autocomplete="tel"></div><button class="gold" type="submit" data-kk="Сақтау" data-ru="Сохранить">Сақтау</button></form><p class="sub" data-kk="Email Supabase Authentication арқылы басқарылады." data-ru="Email управляется через Supabase Authentication.">Email Supabase Authentication арқылы басқарылады.</p></section>
+<section id="bookings" class="panel view" hidden><h2 data-kk="Менің брондауларым" data-ru="Мои бронирования">Менің брондауларым</h2><p class="sub" data-kk="Бұл жерде Supabase-ке жіберілген өтінімдер ғана көрінеді; бұрынғы браузерлік демо брондаулар кірмейді." data-ru="Здесь отображаются только заявки из Supabase; локальные демо-бронирования не включены.">Бұл жерде Supabase-ке жіберілген өтінімдер ғана көрінеді.</p><div id="bookingList"></div></section>
+<section id="incoming" class="panel view" hidden><h2 data-kk="Келген өтінімдер" data-ru="Входящие заявки">Келген өтінімдер</h2><p class="sub" data-kk="Тойханаларыңызға түскен брондау өтінімдерін басқарыңыз." data-ru="Управляйте заявками на ваши банкетные залы.">Тойханаларыңызға түскен брондау өтінімдерін басқарыңыз.</p><button id="reloadIncoming" type="button" class="outline">↻ Жаңарту / Обновить</button><div id="incomingList"></div></section>
+<section id="venues" class="panel view" hidden><h2 data-kk="Менің тойханаларым" data-ru="Мои банкетные залы">Менің тойханаларым</h2><p class="sub" data-kk="Мақұлдауды админ жүргізеді. Иесі өз мәртебесін өзгерте алмайды." data-ru="Одобрение выполняет администратор. Владелец не может изменить статус.">Мақұлдауды админ жүргізеді.</p><div id="venueList"></div></section>
+<section id="add" class="panel view" hidden><h2 data-kk="Тойхана қосу" data-ru="Добавить банкетный зал">Тойхана қосу</h2><p class="sub" data-kk="Мәліметтерді толтырсаңыз, тойхана тексеруге жіберіледі." data-ru="После заполнения зал будет отправлен на проверку.">Мәліметтерді толтырсаңыз, тойхана тексеруге жіберіледі.</p><form id="venueForm"><div class="grid"><div class="field full"><label data-kk="Тойхана атауы" data-ru="Название зала">Тойхана атауы</label><input name="name" required maxlength="120"></div><div class="field"><label data-kk="Қала" data-ru="Город">Қала</label><select name="city" required><option>Тараз</option><option>Алматы</option><option>Астана</option><option>Шымкент</option><option>Қарағанды</option><option>Ақтөбе</option><option>Атырау</option><option>Өскемен</option><option>Ақтау</option></select></div><div class="field"><label data-kk="Сыйымдылығы (адам)" data-ru="Вместимость (чел.)">Сыйымдылығы (адам)</label><input name="capacity" type="number" min="1" max="100000" required></div><div class="field full"><label data-kk="Мекенжай" data-ru="Адрес">Мекенжай</label><input name="address" required maxlength="250"></div><div class="field"><label data-kk="Бір адамға баға (₸)" data-ru="Цена за человека (₸)">Бір адамға баға (₸)</label><input name="price" type="number" min="0" max="100000000" step="1" required></div><div class="field"><label data-kk="Байланыс телефоны" data-ru="Контактный телефон">Байланыс телефоны</label><input name="phone" type="tel" maxlength="25" required placeholder="+7 7XX XXX XX XX"></div><div class="field full"><label data-kk="Сипаттамасы" data-ru="Описание">Сипаттамасы</label><textarea name="description" rows="5" maxlength="3000"></textarea></div></div><div class="field full"><label data-kk="WhatsApp нөмірі" data-ru="Номер WhatsApp">WhatsApp нөмірі</label><input name="whatsapp_phone" type="tel" placeholder="+7 7XX XXX XX XX" required></div><div class="field full"><label data-kk="Қызметтерді таңдаңыз" data-ru="Выберите удобства">Қызметтерді таңдаңыз</label><div class="amenity-grid"><label class="amenity-choice"><input type="checkbox" name="amenity" value="ac"><span data-kk="❄️ Кондиционер" data-ru="Кондиционер">❄️ Кондиционер</span></label><label class="amenity-choice"><input type="checkbox" name="amenity" value="parking"><span data-kk="🅿️ Автотұрақ" data-ru="Парковка">🅿️ Автотұрақ</span></label><label class="amenity-choice"><input type="checkbox" name="amenity" value="wifi"><span data-kk="📶 Wi-Fi" data-ru="Wi-Fi">📶 Wi-Fi</span></label><label class="amenity-choice"><input type="checkbox" name="amenity" value="music"><span data-kk="🎵 Жанды музыка" data-ru="Живая музыка">🎵 Жанды музыка</span></label><label class="amenity-choice"><input type="checkbox" name="amenity" value="dance"><span data-kk="💃 Би алаңы" data-ru="Танцпол">💃 Би алаңы</span></label><label class="amenity-choice"><input type="checkbox" name="amenity" value="karaoke"><span data-kk="🎤 Караоке" data-ru="Караоке">🎤 Караоке</span></label><label class="amenity-choice"><input type="checkbox" name="amenity" value="led"><span data-kk="📺 LED экран" data-ru="LED экран">📺 LED экран</span></label><label class="amenity-choice"><input type="checkbox" name="amenity" value="kids"><span data-kk="👶 Балалар аймағы" data-ru="Детская зона">👶 Балалар аймағы</span></label><label class="amenity-choice"><input type="checkbox" name="amenity" value="prayer"><span data-kk="🕌 Намазхана" data-ru="Молельная комната">🕌 Намазхана</span></label><label class="amenity-choice"><input type="checkbox" name="amenity" value="terrace"><span data-kk="🌿 Терраса" data-ru="Терраса">🌿 Терраса</span></label><label class="amenity-choice"><input type="checkbox" name="amenity" value="access"><span data-kk="♿ Қолжетімді кіреберіс" data-ru="Доступная среда">♿ Қолжетімді кіреберіс</span></label><label class="amenity-choice"><input type="checkbox" name="amenity" value="catering"><span data-kk="🍽️ Ас мәзірі" data-ru="Меню">🍽️ Ас мәзірі</span></label></div></div><button class="gold" id="addSubmit" type="submit" data-kk="Тексеруге жіберу" data-ru="Отправить на проверку">Тексеруге жіберу</button></form><div class="notice" data-kk="Фотосуреттерді «Менің тойханаларым» бөлімінен жүктей аласыз. Құжатпен верификация әзірге қосылмаған. Нақты тойханаға қатысты мәліметтерді тек оның иесінің рұқсатымен енгізіңіз." data-ru="Загружайте фотографии в разделе «Мои залы». Проверка документов пока не подключена. Указывайте данные реального зала только с разрешения владельца.">Фотосуреттерді «Менің тойханаларым» бөлімінен жүктей аласыз. Құжатпен верификация әзірге қосылмаған.</div></section>
+<div id="message" class="message" hidden role="status" aria-live="polite"></div></div></div>
+<section class="panel" id="authRequired" style="max-width:700px;margin:25px auto" hidden><h2 data-kk="Алдымен аккаунтқа кіріңіз" data-ru="Сначала войдите в аккаунт">Алдымен аккаунтқа кіріңіз</h2><p class="sub" data-kk="Жеке кабинет тек тіркелген пайдаланушыларға арналған." data-ru="Личный кабинет доступен только зарегистрированным пользователям.">Жеке кабинет тек тіркелген пайдаланушыларға арналған.</p><a class="gold" href="login.html" data-kk="Кіру →" data-ru="Войти →">Кіру →</a></section>
+<footer>© 2026 Shanyraq Booking · Premium Platform</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="./supabase-config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let lang=localStorage.getItem('shanyraq_lang')==='ru'?'ru':'kk';
+let currentUser=null;
+let venueRows=[];
+let bookingRows=[];
+let incomingRows=[];
+const labels={kk:{emptyVenue:'Әзірге тойхана жоқ.',emptyBooking:'Әзірге брондау жоқ.',pending:'Тексерілуде',approved:'Мақұлданған',rejected:'Қабылданбаған',suspended:'Тоқтатылған',confirmed:'Расталған',cancelled:'Бас тартылған',success:'Сәтті сақталды!',venueAdded:'Тойхана тексеруге жіберілді.',loadError:'Мәліметтерді жүктеу қатесі: ',saveError:'Сақтау қатесі: ',venue:'Тойхана',date:'Күні',guests:'Қонақ',status:'Мәртебе'},ru:{emptyVenue:'Пока нет залов.',emptyBooking:'Пока нет бронирований.',pending:'На проверке',approved:'Одобрено',rejected:'Отклонено',suspended:'Приостановлено',confirmed:'Подтверждено',cancelled:'Отменено',success:'Успешно сохранено!',venueAdded:'Зал отправлен на проверку.',loadError:'Ошибка загрузки: ',saveError:'Ошибка сохранения: ',venue:'Зал',date:'Дата',guests:'Гостей',status:'Статус'}};
+const AMENITY_NAMES={"ac": {"kk": "❄️ Кондиционер", "ru": "Кондиционер"}, "parking": {"kk": "🅿️ Автотұрақ", "ru": "Парковка"}, "wifi": {"kk": "📶 Wi-Fi", "ru": "Wi-Fi"}, "music": {"kk": "🎵 Жанды музыка", "ru": "Живая музыка"}, "dance": {"kk": "💃 Би алаңы", "ru": "Танцпол"}, "karaoke": {"kk": "🎤 Караоке", "ru": "Караоке"}, "led": {"kk": "📺 LED экран", "ru": "LED экран"}, "kids": {"kk": "👶 Балалар аймағы", "ru": "Детская зона"}, "prayer": {"kk": "🕌 Намазхана", "ru": "Молельная комната"}, "terrace": {"kk": "🌿 Терраса", "ru": "Терраса"}, "access": {"kk": "♿ Қолжетімді кіреберіс", "ru": "Доступная среда"}, "catering": {"kk": "🍽️ Ас мәзірі", "ru": "Меню"}};
+function tr(key){return labels[lang][key]||key}
+function setLang(value){lang=value==='ru'?'ru':'kk';localStorage.setItem('shanyraq_lang',lang);document.documentElement.lang=lang;document.querySelectorAll('[data-kk][data-ru]').forEach(el=>{el.textContent=el.getAttribute('data-'+lang)});$('kz').classList.toggle('active',lang==='kk');$('ru').classList.toggle('active',lang==='ru');renderLists()}
+$('kz').onclick=()=>setLang('kk');$('ru').onclick=()=>setLang('ru');
+function message(text,error=false){const el=$('message');el.hidden=false;el.className='message '+(error?'error':'ok');el.textContent=text;el.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function showView(view){document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!==view);document.querySelectorAll('[data-view]').forEach(el=>el.classList.toggle('active',el.dataset.view===view));$('message').hidden=true}
+document.querySelectorAll('[data-view]').forEach(btn=>btn.onclick=()=>showView(btn.dataset.view));
+function make(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=String(txt);if(cls)e.className=cls;return e}
+function renderLists(){
+ const v=$('venueList'),b=$('bookingList');v.replaceChildren();b.replaceChildren();
+ if(!venueRows.length)v.append(make('p',tr('emptyVenue'),'sub'));
+ venueRows.forEach(item=>{
+  const card=make('div',undefined,'entry');
+  card.append(make('h3',item.name),make('p',item.city+' · '+item.address),make('p',new Intl.NumberFormat('kk-KZ').format(item.price_per_person)+' ₸ · '+item.capacity+' '+tr('guests')));
+  card.append(make('span',tr(item.status),'pill '+item.status));
+  const contacts=make('div',undefined,'contact-line');
+  for(const [number,label,kind] of [[item.phone,'📞 '+(lang==='ru'?'Телефон':'Телефон'),'tel'],[item.whatsapp_phone,'💬 WhatsApp','wa']]){
+   const digits=String(number||'').replace(/\D/g,'');
+   if(digits.length<10||digits.length>15)continue;
+   const a=make('a',label);a.href=kind==='tel'?'tel:+'+digits:'https://wa.me/'+digits;
+   if(kind==='wa'){a.target='_blank';a.rel='noopener noreferrer'}contacts.append(a);
+  }
+  card.append(contacts);
+  const manage=make('div',undefined,'manage-panel');
+  manage.append(make('strong',lang==='ru'?'Управление залом':'Тойхананы басқару'));
+  const current=make('p',(lang==='ru'?'Удобства: ':'Қызметтер: ')+(Array.isArray(item.amenities)&&item.amenities.length?item.amenities.map(k=>AMENITY_NAMES[k]?.[lang]||k).join(', '):'—'));
+  manage.append(current);
+  const amenityWrap=make('div',undefined,'amenity-grid');
+  Object.entries(AMENITY_NAMES).forEach(([key,names])=>{
+   const lab=make('label',undefined,'amenity-choice'),check=document.createElement('input');check.type='checkbox';check.value=key;check.checked=Array.isArray(item.amenities)&&item.amenities.includes(key);lab.append(check,document.createTextNode(names[lang]));amenityWrap.append(lab)
+  });
+  manage.append(amenityWrap);
+  const saveAmenities=make('button',lang==='ru'?'Сохранить удобства':'Қызметтерді сақтау','outline');saveAmenities.type='button';
+  saveAmenities.onclick=async()=>{saveAmenities.disabled=true;const values=[...amenityWrap.querySelectorAll('input:checked')].map(el=>el.value);const {error}=await supabaseClient.rpc('owner_update_venue_details',{p_venue_id:item.id,p_amenities:values,p_phone:item.phone||'',p_whatsapp:item.whatsapp_phone||''});saveAmenities.disabled=false;if(error)message(error.message,true);else{await refreshData();message(tr('success'))}};
+  manage.append(saveAmenities);
+  const heading=make('p',lang==='ru'?'Занято вне сайта (ручная блокировка)':'Сайттан тыс брондалған күн');manage.append(heading);
+  const date=document.createElement('input');date.type='date';date.min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);date.setAttribute('aria-label','Дата блокировки');
+  const reason=document.createElement('input');reason.placeholder=lang==='ru'?'Примечание (необязательно)':'Ескерту (міндетті емес)';reason.maxLength=160;
+  const block=make('button',lang==='ru'?'🔒 Закрыть дату':'🔒 Күнді жабу','gold');block.type='button';
+  block.onclick=async()=>{if(!date.value)return message(lang==='ru'?'Выберите дату':'Күнді таңдаңыз',true);block.disabled=true;const {error}=await supabaseClient.rpc('owner_block_date',{p_venue_id:item.id,p_date:date.value,p_note:reason.value});block.disabled=false;if(error)message(error.message,true);else{await refreshData();message(tr('success'))}};
+  const list=make('div',lang==='ru'?'Загрузка дат...':'Күндер жүктелуде...','sub');
+  const loadBlocks=async()=>{const {data,error}=await supabaseClient.from('venue_blocks').select('id,event_date,note').eq('venue_id',item.id).gte('event_date',date.min).order('event_date');list.replaceChildren();if(error){list.textContent=error.message;return}if(!data?.length){list.textContent=lang==='ru'?'Нет закрытых дат':'Жабық күндер жоқ';return}data.forEach(b=>{const row=make('div',undefined,'actions');row.append(make('span',b.event_date+(b.note?' · '+b.note:'')));const release=make('button',lang==='ru'?'Открыть':'Ашу','outline');release.type='button';release.onclick=async()=>{const {error}=await supabaseClient.rpc('owner_unblock_date',{p_block_id:b.id});if(error)message(error.message,true);else{await loadBlocks();message(tr('success'))}};row.append(release);list.append(row)})};
+  manage.append(date,reason,block,list);loadBlocks();card.append(manage);
+  const tools=make('div',undefined,'photo-tools');
+  tools.append(make('strong',lang==='ru'?'📸 Фотографии зала':'📸 Тойхана фотосуреттері'));
+  const gallery=make('div',undefined,'photo-grid');
+  (Array.isArray(item.images)?item.images:[]).forEach(path=>{
+   if(typeof path!=='string'||!path.startsWith(item.id+'/'))return;
+   const {data}=supabaseClient.storage.from('venue-images').getPublicUrl(path);
+   const img=document.createElement('img');img.src=data.publicUrl;img.alt=item.name;img.loading='lazy';img.onerror=()=>{img.remove();if(!gallery.querySelector('img'))gallery.textContent=lang==='ru'?'Фото недоступно':'Фото қолжетімсіз'};gallery.append(img);
+  });
+  tools.append(gallery);
+  const picker=document.createElement('input');picker.type='file';picker.accept='image/jpeg,image/png,image/webp';picker.multiple=true;
+  picker.setAttribute('aria-label',lang==='ru'?'Выбрать фотографии':'Фотосуреттерді таңдау');
+  const hint=make('div',lang==='ru'?'JPEG, PNG, WebP — до 5 МБ на фото':'JPEG, PNG, WebP — әр фото 5 МБ дейін','photo-hint');
+  const btn=make('button',lang==='ru'?'Загрузить фото':'Фото жүктеу','gold');btn.type='button';
+  btn.onclick=()=>uploadVenuePhotos(item,picker,btn);
+  tools.append(picker,hint,btn);card.append(tools);v.append(card);
+ });
+ if(!bookingRows.length)b.append(make('p',tr('emptyBooking'),'sub'));
+ bookingRows.forEach(item=>{const card=make('div',undefined,'entry');card.append(make('h3',tr('venue')+': '+item.venue_id),make('p',tr('date')+': '+item.event_date+' · '+tr('guests')+': '+item.guest_count));card.append(make('span',tr(item.status),'pill '+item.status));b.append(card)});
+ const incoming=$('incomingList');incoming.replaceChildren();
+ if(!incomingRows.length)incoming.append(make('p',lang==='ru'?'Входящих заявок пока нет.':'Келген өтінімдер әзірге жоқ.','sub'));
+ incomingRows.forEach(item=>{
+  const venue=venueRows.find(v=>v.id===item.venue_id);
+  const card=make('div',undefined,'entry');
+  card.append(make('h3',venue?.name||item.venue_id));
+  card.append(make('p',tr('date')+': '+item.event_date+' · '+tr('guests')+': '+item.guest_count));
+  card.append(make('span',tr(item.status),'pill '+item.status));
+  const phone=String(item.client_phone||'').replace(/\D/g,'');
+  if(phone.length>=10&&phone.length<=15){const call=make('a','📞 '+(lang==='ru'?'Позвонить клиенту':'Клиентке қоңырау'));call.href='tel:+'+phone;call.className='outline';card.append(make('p',lang==='ru'?'Телефон клиента: +'+phone:'Клиент нөмірі: +'+phone),call)}
+  else card.append(make('p',lang==='ru'?'Номер клиента отсутствует — подтверждение недоступно':'Клиент нөмірі жоқ — растау қолжетімсіз'));
+  if(item.status==='pending'){
+   const actions=make('div',undefined,'actions');
+   const accept=make('button',lang==='ru'?'✓ Подтвердить':'✓ Қабылдау','gold');
+   const reject=make('button',lang==='ru'?'✕ Отклонить':'✕ Бас тарту','outline');
+   accept.type='button';reject.type='button';accept.disabled=phone.length<10;
+   accept.onclick=()=>respondToBooking(item,'confirmed',[accept,reject]);
+   reject.onclick=()=>respondToBooking(item,'rejected',[accept,reject]);
+   actions.append(accept,reject);card.append(actions);
+  }
+  incoming.append(card);
+ });
+}
+async function respondToBooking(booking,decision,buttons){
+ if(!currentUser || !venueRows.some(v=>v.id===booking.venue_id && v.owner_id===currentUser.id)){
+  message(lang==='ru'?'Нет доступа к заявке.':'Өтінімге рұқсат жоқ.',true);return;
+ }
+ const question=decision==='confirmed'?(lang==='ru'?'Подтвердить бронирование?':'Брондауды растау керек пе?'):(lang==='ru'?'Отклонить бронирование?':'Брондаудан бас тарту керек пе?');
+ if(decision==='confirmed'&&!window.confirm(lang==='ru'?'Я лично поговорил(а) с клиентом и согласовал(а) дату, количество гостей и условия. Подтвердить?':'Клиентпен телефон арқылы сөйлесіп, күнін, қонақ санын және шарттарды келістім. Растаймын ба?'))return;if(decision==='rejected'&&!window.confirm(question))return;
+ buttons.forEach(b=>b.disabled=true);
+ try{
+  const {error}=await supabaseClient.rpc('respond_to_booking',{p_booking_id:booking.id,p_decision:decision});
+  if(error)throw error;
+  await refreshData();
+  showView('incoming');
+  message(lang==='ru'?'Статус бронирования обновлён.':'Брондау мәртебесі жаңартылды.');
+ }catch(err){
+  message((lang==='ru'?'Ошибка: ':'Қате: ')+(err.message||String(err)),true);
+  buttons.forEach(b=>b.disabled=false);
+ }
+}
+async function uploadVenuePhotos(venue,picker,btn){
+ if(!currentUser||venue.owner_id!==currentUser.id){message(lang==='ru'?'Нет доступа':'Рұқсат жоқ',true);return}
+ const files=Array.from(picker.files||[]);
+ if(!files.length){message(lang==='ru'?'Выберите фотографии':'Алдымен фото таңдаңыз',true);return}
+ if(files.length>10){message(lang==='ru'?'Не более 10 фото за раз':'Бір жолы 10 фотодан артық болмайды',true);return}
+ const types={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
+ if(files.some(f=>!types[f.type]||f.size>5*1024*1024||f.size===0)){
+  message(lang==='ru'?'Только JPEG, PNG, WebP до 5 МБ':'Тек JPEG, PNG, WebP және 5 МБ-қа дейін',true);return;
+ }
+ btn.disabled=true;
+ const uploaded=[];
+ try{
+  for(const file of files){
+   const path=venue.id+'/'+crypto.randomUUID()+'.'+types[file.type];
+   const {error}=await supabaseClient.storage.from('venue-images').upload(path,file,{contentType:file.type,upsert:false});
+   if(error)throw error;
+   uploaded.push(path);
+  }
+  // Existing SQL photo setup may expose an RPC. Otherwise try an owner-scoped UPDATE.
+  let error;
+  const {error:rpcError}=await supabaseClient.rpc('add_venue_photos',{p_venue_id:venue.id,p_paths:uploaded});
+  if(rpcError && (rpcError.code==='PGRST202'||rpcError.code==='42883')){
+   const paths=[...(Array.isArray(venue.images)?venue.images:[]),...uploaded];
+   ({error}=await supabaseClient.from('venues').update({images:paths}).eq('id',venue.id).eq('owner_id',currentUser.id));
+  }else error=rpcError;
+  if(error)throw error;
+  picker.value='';await refreshData();
+  message(lang==='ru'?'Фотографии сохранены!':'Фотосуреттер сақталды!');
+ }catch(e){
+  // Uploaded files can remain in Storage if the database write fails.
+  message((lang==='ru'?'Ошибка загрузки: ':'Жүктеу қатесі: ')+(e.message||String(e))+(uploaded.length?' (Storage-та файлдар қалуы мүмкін)':''),true);
+ }finally{btn.disabled=false}
+}
+
+async function refreshData(){if(!currentUser)return;const [v,b,p]=await Promise.all([supabaseClient.from('venues').select('id,owner_id,name,city,address,price_per_person,capacity,status,images,phone,whatsapp_phone,amenities').eq('owner_id',currentUser.id).order('created_at',{ascending:false}),supabaseClient.from('bookings').select('id,venue_id,event_date,guest_count,status').eq('client_id',currentUser.id).order('created_at',{ascending:false}),supabaseClient.from('profiles').select('full_name,phone').eq('id',currentUser.id).maybeSingle()]);if(v.error)message(tr('loadError')+v.error.message,true);if(b.error)message(tr('loadError')+b.error.message,true);if(p.error)message(tr('loadError')+p.error.message,true);venueRows=v.data||[];bookingRows=b.data||[];
+ incomingRows=[];
+ if(venueRows.length){
+  const {data:incoming,error:incomingError}=await supabaseClient.from('bookings').select('id,venue_id,event_date,guest_count,status').in('venue_id',venueRows.map(x=>x.id)).order('created_at',{ascending:false});
+  if(incomingError)message(tr('loadError')+incomingError.message,true);
+  else {incomingRows=incoming||[];if(incomingRows.length){const {data:contacts,error:contactsError}=await supabaseClient.rpc('owner_booking_contacts');if(contactsError)console.warn('Client contacts:',contactsError);else {const map=new Map((contacts||[]).map(c=>[c.booking_id,c.client_phone]));incomingRows.forEach(b=>b.client_phone=map.get(b.id)||'')}}}
+ }$('venueCount').textContent=venueRows.length;$('bookingCount').textContent=bookingRows.length;$('pendingCount').textContent=venueRows.filter(x=>x.status==='pending').length;$('fullName').value=p.data?.full_name||currentUser.user_metadata?.full_name||'';$('phone').value=p.data?.phone||'';renderLists()}
+$('reloadIncoming').onclick=refreshData;
+$('profileForm').onsubmit=async e=>{e.preventDefault();if(!currentUser)return;const full_name=$('fullName').value.trim(),phone=$('phone').value.trim();const {error}=await supabaseClient.from('profiles').upsert({id:currentUser.id,full_name,phone},{onConflict:'id'});if(error)message(tr('saveError')+error.message,true);else message(tr('success'))};
+$('venueForm').onsubmit=async e=>{e.preventDefault();if(!currentUser)return;const form=e.currentTarget,fd=new FormData(form),capacity=Number(fd.get('capacity')),price=Number(fd.get('price'));if(!Number.isInteger(capacity)||capacity<1||!Number.isFinite(price)||price<0)return;const btn=$('addSubmit');btn.disabled=true;try{const {error}=await supabaseClient.from('venues').insert({owner_id:currentUser.id,name:String(fd.get('name')).trim(),description:String(fd.get('description')).trim(),city:String(fd.get('city')),address:String(fd.get('address')).trim(),price_per_person:price,capacity,phone:String(fd.get('phone')).trim(),status:'pending',whatsapp_phone:String(fd.get('whatsapp_phone')).trim(),amenities:fd.getAll('amenity')});if(error)throw error;form.reset();await refreshData();showView('venues');message(tr('venueAdded'))}catch(err){message(tr('saveError')+err.message,true)}finally{btn.disabled=false}};
+$('logout').onclick=async()=>{const {error}=await supabaseClient.auth.signOut();if(error)message(error.message,true);else location.replace('login.html')};
+async function start(){setLang(lang);if(typeof supabaseClient==='undefined'){$('authRequired').hidden=false;$('authRequired').querySelector('.sub').textContent='Supabase конфигурациясын тексеріңіз / Проверьте конфигурацию Supabase';return}try{const {data,error}=await supabaseClient.auth.getUser();if(error||!data?.user){$('authRequired').hidden=false;return}currentUser=data.user;$('app').hidden=false;$('userGreeting').textContent=currentUser.email||'';$('profileEmail').textContent=currentUser.email||'';await refreshData()}catch(err){$('authRequired').hidden=false;console.error(err)}}
+start();
+</script>
+<a class="support-link" href="support.html" style="position:fixed;bottom:20px;right:20px;z-index:50;background:#102d29;color:white;padding:13px 18px;border-radius:40px;box-shadow:0 8px 24px #0003;font:700 13px Arial;text-decoration:none">🎧 Support</a></body></html>

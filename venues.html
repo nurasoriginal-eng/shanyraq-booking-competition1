@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102d29">
+<title>Shanyraq Booking | Тойханалар</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --dark:#102d29;--green:#245447;
+ --gold:#d8b876;--cream:#f8f6f0;
+ --ink:#19352e;--muted:#718079;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--cream);color:var(--ink);
+ font-family:Manrope,Arial,sans-serif;overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1150px;width:92%;margin:auto}
+header{
+ background:var(--dark);color:white;
+ position:sticky;top:0;z-index:30;
+}
+.nav{
+ min-height:75px;display:flex;align-items:center;
+ justify-content:space-between;gap:12px;
+}
+.logo{
+ font:700 24px "Playfair Display",Georgia,serif;
+ white-space:nowrap;
+}
+.logo span{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.languages{
+ display:flex;background:#ffffff18;
+ border-radius:12px;padding:4px;
+}
+.lang{
+ border:0;background:transparent;color:white;
+ padding:9px 12px;border-radius:9px;font-weight:800;
+}
+.lang.active{background:var(--gold);color:var(--dark)}
+.back{
+ border:1px solid #ffffff45;border-radius:10px;
+ padding:10px 13px;font-size:12px;white-space:nowrap;
+}
+.hero{
+ background:linear-gradient(120deg,#102d29,#27604f);
+ color:white;padding:65px 0 85px;
+}
+.eyebrow{
+ color:var(--gold);font-size:12px;
+ font-weight:800;letter-spacing:2px;
+}
+.hero h1{
+ font:700 clamp(35px,6vw,60px)/1.15
+ "Playfair Display",Georgia,serif;
+ margin:20px 0;max-width:850px;
+}
+.hero p{
+ color:#d4e0d9;font-size:15px;
+ line-height:1.9;max-width:700px;
+}
+.filters{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:12px;background:white;padding:20px;
+ border-radius:20px;margin-top:-35px;position:relative;
+ box-shadow:0 15px 40px #132e2515;
+}
+.field{min-width:0}
+.field label{
+ display:block;font-size:11px;font-weight:800;
+ color:var(--muted);margin-bottom:9px;
+}
+.field input,.field select{
+ width:100%;min-width:0;padding:13px;
+ border:1px solid #dce5de;border-radius:10px;
+ background:white;color:var(--ink);
+}
+.heading{
+ display:flex;align-items:center;
+ justify-content:space-between;gap:15px;
+ margin:42px 0 23px;flex-wrap:wrap;
+}
+.heading h2{
+ font:700 clamp(28px,4vw,38px)
+ "Playfair Display",Georgia,serif;
+ margin:0 0 8px;
+}
+.muted{color:var(--muted);font-size:13px;line-height:1.8}
+.fav-filter{
+ border:1px solid #cad8ce;background:white;
+ padding:13px 16px;border-radius:11px;
+ font-weight:700;color:var(--dark);
+}
+.fav-filter.active{background:#e8f2eb}
+.notice{
+ background:#fff7dd;border:1px solid #eedca1;
+ padding:15px 18px;border-radius:12px;
+ font-size:12px;line-height:1.8;margin-bottom:25px;
+}
+.grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:23px;padding-bottom:65px;
+}
+.card{
+ background:white;border-radius:20px;overflow:hidden;
+ box-shadow:0 8px 30px #102d2910;transition:.3s;
+}
+.card:hover{transform:translateY(-5px)}
+.photo{
+ height:215px;background:linear-gradient(135deg,#173a33,#36705d);
+ position:relative;overflow:hidden;
+}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .photo-placeholder{height:100%;display:grid;place-items:center;color:#d9e8de;font-size:13px}
+.gallery{display:flex;gap:9px;overflow-x:auto;margin-top:15px}
+.gallery img{width:100px;height:75px;object-fit:cover;border-radius:9px;cursor:pointer;border:2px solid transparent}
+.gallery img:focus,.gallery img:hover{border-color:var(--gold)}
+.gallery-main{width:100%;max-height:300px;object-fit:contain;border-radius:12px;background:#edf1eb}
+
+.tag{
+ position:absolute;top:15px;left:15px;
+ background:white;padding:8px 12px;
+ border-radius:25px;font-size:11px;font-weight:800;
+}
+.heart{
+ position:absolute;top:13px;right:14px;
+ border:0;background:white;border-radius:50%;
+ width:42px;height:42px;font-size:24px;color:#888;
+}
+.heart.saved{color:#e44869}
+.card-body{padding:22px}
+.card-body h3{font-size:21px;margin:0 0 10px}
+.details{color:var(--muted);font-size:13px;line-height:1.9}
+.price{
+ color:#194e3e;font-size:21px;
+ font-weight:800;margin:18px 0;
+}
+.price small{
+ color:var(--muted);font-size:11px;font-weight:500;
+}
+.card-actions{display:flex;gap:9px}
+.btn{
+ border:0;border-radius:10px;padding:13px 15px;
+ font-weight:800;font-size:12px;
+}
+.primary{background:var(--dark);color:white;flex:1}
+.secondary{background:#f0eee6;color:var(--dark)}
+.empty{text-align:center;padding:45px;color:var(--muted)}
+dialog{
+ border:0;border-radius:20px;
+ width:calc(100% - 30px);max-width:450px;
+ padding:25px;box-shadow:0 30px 100px #0005;
+}
+dialog::backdrop{background:#051a17aa}
+dialog h2{font:700 27px Georgia,serif}
+dialog label{
+ display:block;font-size:12px;
+ font-weight:800;margin:16px 0 8px;
+}
+dialog input{
+ display:block;width:100%;padding:13px;
+ border:1px solid #cddbd1;border-radius:10px;
+}
+.dialog-actions{display:flex;gap:10px;margin-top:22px}
+.dialog-actions button{flex:1}
+footer{
+ background:#081e1b;color:#b8c6c0;
+ padding:30px;text-align:center;font-size:12px;
+}
+@media(max-width:850px){
+ .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:570px){
+ .nav{min-height:70px}
+ .logo{font-size:18px}
+ .nav-right{gap:6px}
+ .lang{padding:8px}
+ .back{padding:9px;font-size:10px}
+ .hero{padding:45px 0 75px}
+ .hero h1{font-size:clamp(34px,9vw,45px)}
+ .hero p{font-size:14px}
+ .filters,.grid{grid-template-columns:minmax(0,1fr)}
+ .filters{padding:17px}
+ .photo{height:235px}
+ .card-actions{flex-wrap:wrap}
+}
+
+/* SHANYRAQ V3 premium polish */
+:root{--gold:#d8b876;--dark:#102d29}button,a,input,select,textarea{transition:box-shadow .2s ease,transform .2s ease,background .2s ease}button:hover:not(:disabled){transform:translateY(-1px)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d8b876;outline-offset:2px}.entry,.panel{box-shadow:0 14px 40px #102d2912}.amenity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px;margin:12px 0 20px}.amenity-choice{display:flex;gap:8px;align-items:center;border:1px solid #dbe6df;border-radius:12px;padding:12px;background:#f8faf7;font-size:13px;cursor:pointer}.amenity-choice:has(input:checked){background:#e6f1e9;border-color:#245447}.amenity-choice input{width:auto!important;accent-color:#245447}.manage-panel{margin-top:16px;padding:16px;border-radius:14px;background:#f5f8f4}.manage-panel input{padding:11px;border:1px solid #d9e2dc;border-radius:10px;max-width:100%}.manage-panel .actions{align-items:center}.contact-line{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.contact-line a{display:inline-flex;padding:10px 14px;border-radius:10px;background:#e8f1e9;color:#245447;font-weight:800;font-size:12px}.support-link{position:fixed;bottom:22px;right:22px;z-index:30;background:#102d29;color:#fff;border-radius:100px;padding:13px 19px;box-shadow:0 9px 35px #102d2950;font-size:13px;font-weight:800}</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap nav">
+  <a href="index.html" class="logo">
+   ✦ SHANYRAQ<span>.</span>
+  </a>
+  <div class="nav-right">
+   <div class="languages">
+    <button id="kz" class="lang" type="button">KZ</button>
+    <button id="ru" class="lang" type="button">RU</button>
+   </div>
+   <a href="index.html" class="back"
+    data-kk="← Басты бет"
+    data-ru="← Главная">← Басты бет</a>
+  </div>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="wrap">
+  <div class="eyebrow">✦ SHANYRAQ BOOKING</div>
+  <h1 data-kk="Армандаған тойханаңызды табыңыз"
+      data-ru="Найдите банкетный зал своей мечты">
+   Армандаған тойханаңызды табыңыз
+  </h1>
+  <p data-kk="Қазақстандағы тойханаларды іздеңіз, бағаларын салыстырыңыз және өзіңізге ыңғайлы күнді таңдаңыз."
+     data-ru="Ищите банкетные залы Казахстана, сравнивайте цены и выбирайте удобную дату.">
+   Қазақстандағы тойханаларды іздеңіз,
+   бағаларын салыстырыңыз және күнді таңдаңыз.
+  </p>
+ </div>
+</section>
+
+<main class="wrap">
+ <div class="filters">
+  <div class="field">
+   <label data-kk="ҚАЛА" data-ru="ГОРОД">ҚАЛА</label>
+   <select id="city">
+    <option value="" data-kk="Барлық қалалар"
+     data-ru="Все города">Барлық қалалар</option>
+    <option value="Тараз">Тараз</option>
+    <option value="Алматы">Алматы</option>
+    <option value="Астана">Астана</option>
+    <option value="Шымкент">Шымкент</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label data-kk="БІР АДАМҒА БАҒА"
+    data-ru="ЦЕНА ЗА ЧЕЛОВЕКА">БІР АДАМҒА БАҒА</label>
+   <select id="price">
+    <option value="" data-kk="Кез келген"
+     data-ru="Любая">Кез келген</option>
+    <option value="10000" data-kk="10 000 ₸ дейін"
+     data-ru="До 10 000 ₸">10 000 ₸ дейін</option>
+    <option value="15000" data-kk="15 000 ₸ дейін"
+     data-ru="До 15 000 ₸">15 000 ₸ дейін</option>
+    <option value="20000" data-kk="20 000 ₸ дейін"
+     data-ru="До 20 000 ₸">20 000 ₸ дейін</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label data-kk="ҚОНАҚ САНЫ"
+    data-ru="КОЛИЧЕСТВО ГОСТЕЙ">ҚОНАҚ САНЫ</label>
+   <input id="guests" type="number" min="1" placeholder="150">
+  </div>
+
+  <div class="field">
+   <label data-kk="ТОЙ КҮНІ"
+    data-ru="ДАТА МЕРОПРИЯТИЯ">ТОЙ КҮНІ</label>
+   <input id="date" type="date">
+  </div>
+ </div>
+
+ <div class="heading">
+  <div>
+   <h2 data-kk="Тойханалар каталогы"
+    data-ru="Каталог банкетных залов">Тойханалар каталогы</h2>
+   <p class="muted" id="count"></p>
+  </div>
+  <button id="favFilter" class="fav-filter" type="button">
+   ♡ Таңдаулылар
+  </button>
+ </div>
+
+ <div class="notice"
+  data-kk="Тек әкімші мақұлдаған тойханалар көрсетіледі. Брондау өтінімдері қабылданады. Иесі растағанға дейін брондау расталмайды."
+  data-ru="Показаны только одобренные администратором залы. Заявки принимаются. Бронирование подтверждается только владельцем.">
+  Тек мақұлданған тойханалар көрсетіледі.
+ </div>
+
+ <div id="cards" class="grid"></div>
+ <div id="empty" class="empty" hidden
+  data-kk="Сүзгіге сәйкес тойхана табылмады."
+  data-ru="По вашему запросу ничего не найдено.">
+  Сүзгіге сәйкес тойхана табылмады.
+ </div>
+</main>
+
+<dialog id="bookingDialog">
+ <h2 id="bookingTitle"></h2>
+ <p id="venueDetails" class="muted" style="white-space:pre-line;overflow-wrap:anywhere"></p>
+  <div id="venueGallery" hidden><img id="galleryMain" class="gallery-main" alt=""><div id="galleryThumbs" class="gallery"></div></div>
+ <form id="bookingForm" hidden>
+  <label for="bookingDate" data-kk="Той күні" data-ru="Дата мероприятия">Той күні</label>
+  <input id="bookingDate" type="date" required>
+  <label for="bookingGuests" data-kk="Қонақ саны" data-ru="Количество гостей">Қонақ саны</label>
+  <input id="bookingGuests" type="number" min="1" required>
+  <p id="bookingFeedback" class="muted" role="status" aria-live="polite"></p>
+  <button type="submit" id="bookingSubmit" class="btn primary" style="margin-top:16px;width:100%" data-kk="Өтінім жіберу" data-ru="Отправить заявку">Өтінім жіберу</button>
+ </form>
+ <div class="dialog-actions"><button type="button" id="closeDialog" class="btn secondary" data-kk="Жабу" data-ru="Закрыть">Жабу</button></div>
+</dialog>
+
+<footer>© 2026 Shanyraq Booking · Premium Platform</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="./supabase-config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const format = n => new Intl.NumberFormat('kk-KZ').format(n);
+const words = {
+ kk:{found:'ұсыныс табылды',favorites:'♡ Таңдаулылар',capacity:'адамға дейін',perPerson:'/ адамға',more:'Толығырақ',approved:'✓ Мақұлданған',unavailable:'Онлайн брондау әзірге қолжетімсіз.',loading:'Тойханалар жүктелуде...',empty:'Мақұлданған тойханалар әзірге жоқ.',error:'Деректер жүктелмеді. Байланысты тексеріп, бетті жаңартыңыз.',address:'Мекенжай',description:'Сипаттама',close:'Жабу'},
+ ru:{found:'предложений найдено',favorites:'♡ Избранное',capacity:'человек',perPerson:'/ за человека',more:'Подробнее',approved:'✓ Одобрено',unavailable:'Заявки принимаются. Бронирование подтверждается только владельцем.',loading:'Загрузка залов...',empty:'Одобренных залов пока нет.',error:'Не удалось загрузить данные. Проверьте подключение и обновите страницу.',address:'Адрес',description:'Описание',close:'Закрыть'}
+};
+let lang='kk', venues=[], onlySaved=false, loading=true, loadError=false, selectedVenue=null;
+let saved;
+try { saved = new Set(JSON.parse(localStorage.getItem('shanyraq_favs_real')||'[]')); }
+catch { saved = new Set(); }
+const now=new Date();
+const today=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+$('date').min=today;
+const bookingDateInput = document.getElementById("bookingDate");
+
+if (bookingDateInput) {
+bookingDateInput.min = today;
+}
+function escapeHtml(value){
+ return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function setLanguage(value){
+ lang=value==='ru'?'ru':'kk';
+ localStorage.setItem('shanyraq_lang',lang);
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-kk][data-ru]').forEach(el=>el.textContent=el.getAttribute('data-'+lang));
+ $('kz').classList.toggle('active',lang==='kk');
+ $('ru').classList.toggle('active',lang==='ru');
+ $('favFilter').textContent=words[lang].favorites;
+ render();
+}
+$('kz').onclick=()=>setLanguage('kk');
+$('ru').onclick=()=>setLanguage('ru');
+function photoUrls(v){
+ if(!Array.isArray(v.images))return [];
+ return v.images.filter(p=>typeof p==='string'&&p.trim()&&!p.includes('..')&&!p.includes('\\')).map(p=>{
+  if(/^https:\/\//i.test(p))return p;
+  const clean=p.replace(/^\/+/, '');
+  return supabaseClient.storage.from('venue-images').getPublicUrl(clean.startsWith('venue-images/')?clean.slice(13):clean).data.publicUrl;
+ }).filter(url=>typeof url==='string'&&url.startsWith('https://'));
+}
+function safeAttr(s){return escapeHtml(s)}
+function render(){
+ const t=words[lang];
+ const city=$('city').value;
+ const max=Number($('price').value)||Infinity;
+ const guests=Number($('guests').value)||0;
+ const filtered=venues.filter(v=>(!city||v.city===city)&&Number(v.price_per_person)<=max&&Number(v.capacity)>=guests&&(!onlySaved||saved.has(v.id)));
+ $('count').textContent=loading?t.loading:loadError?t.error:filtered.length+' '+t.found;
+ $('cards').innerHTML=filtered.map(v=>{
+  const id=escapeHtml(v.id);
+  const name=escapeHtml(v.name);
+  const city=escapeHtml(v.city);
+  const address=escapeHtml(v.address);
+  const photos=photoUrls(v);
+  return `<article class="card">
+    <div class="photo">
+      ${photos.length?`<img loading="lazy" src="${safeAttr(photos[0])}" alt="${name}" onerror="this.remove()">`:`<div class="photo-placeholder">✦ SHANYRAQ</div>`}
+      <span class="tag">${t.approved}</span>
+      <button type="button" class="heart ${saved.has(v.id)?'saved':''}" data-fav="${id}" aria-label="${t.favorites}">${saved.has(v.id)?'♥':'♡'}</button>
+    </div>
+    <div class="card-body"><h3>${name}</h3><div class="details">📍 ${city} · ${address}<br>👥 ${escapeHtml(v.capacity)} ${t.capacity}</div>
+    <div class="price">${format(Number(v.price_per_person))} ₸ <small>${t.perPerson}</small></div>
+    <div class="card-actions"><button type="button" class="btn primary" data-book="${id}">${lang==='ru'?'📅 Забронировать':'📅 Брондау'}</button>
+    <button type="button" class="btn secondary" data-detail="${id}">${t.more}</button></div></div></article>`;
+ }).join('');
+ $('empty').hidden=loading||loadError||filtered.length>0;
+ if(!loading&&!loadError&&filtered.length===0) $('empty').textContent=t.empty;
+ if(loadError){$('empty').hidden=false;$('empty').textContent=t.error;}
+}
+['city','price','guests','date'].forEach(id=>$(id).addEventListener('input',render));
+$('favFilter').onclick=()=>{onlySaved=!onlySaved;$('favFilter').classList.toggle('active',onlySaved);render();};
+$('cards').addEventListener('click',e=>{
+ const fav=e.target.closest('[data-fav]');
+ const info=e.target.closest('[data-detail]');
+ const book=e.target.closest('[data-book]');
+ if(fav){
+  const id=fav.dataset.fav;
+  saved.has(id)?saved.delete(id):saved.add(id);
+  localStorage.setItem('shanyraq_favs_real',JSON.stringify([...saved]));
+  render();
+ }
+ if(info){location.href='venue.html?id='+encodeURIComponent(info.dataset.detail)+'&lang='+lang;return;}
+ if(book){
+  const v=venues.find(v=>v.id===book.dataset.book);
+  if(!v)return;
+  selectedVenue=v;
+  $('bookingTitle').textContent=v.name;
+  $('venueDetails').textContent=v.city+' · '+v.address;
+  $('venueGallery').hidden=true;
+  $('bookingForm').hidden=false;
+  $('bookingFeedback').textContent='';
+  $('bookingDate').min=today;
+  $('bookingDate').value=$('date').value||'';
+  $('bookingGuests').max=String(v.capacity);
+  $('bookingGuests').value=$('guests').value||'';
+  $('bookingForm').querySelectorAll('input').forEach(input=>input.disabled=false);
+  $('bookingDialog').showModal();
+ }
+
+});
+$('closeDialog').onclick=()=>$('bookingDialog').close();
+$('bookingDialog').addEventListener('close',()=>{selectedVenue=null;});
+$('bookingForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!selectedVenue)return;
+ const feedback=$('bookingFeedback'),btn=$('bookingSubmit');
+ const event_date=$('bookingDate').value,guest_count=Number($('bookingGuests').value);
+ if(!event_date||event_date<today||!Number.isInteger(guest_count)||guest_count<1||guest_count>Number(selectedVenue.capacity)){
+  feedback.textContent=lang==='ru'?'Проверьте дату и количество гостей.':'Күн мен қонақ санын тексеріңіз.';return;
+ }
+ btn.disabled=true;
+ try{
+  if(typeof supabaseClient==='undefined')throw Error('Supabase unavailable');
+  const {data,error}=await supabaseClient.auth.getUser();
+  if(error||!data?.user){feedback.textContent=lang==='ru'?'Сначала войдите в аккаунт.':'Алдымен аккаунтқа кіріңіз.';return;}
+  const {error:insertError}=await supabaseClient.from('bookings').insert({venue_id:selectedVenue.id,client_id:data.user.id,event_date,guest_count,status:'pending'});
+  if(insertError)throw insertError;
+  feedback.textContent=lang==='ru'?'Заявка отправлена! Ожидайте решения владельца.':'Өтінім жіберілді! Иесінің жауабын күтіңіз.';
+  $('bookingForm').querySelectorAll('input').forEach(input=>input.disabled=true);
+ }catch(err){feedback.textContent=(lang==='ru'?'Ошибка: ':'Қате: ')+(err.message||String(err));}
+ finally{btn.disabled=false;}
+});
+const params=new URLSearchParams(location.search);
+const city=params.get('city'), date=params.get('date');
+if(city&&[...$('city').options].some(o=>o.value===city))$('city').value=city;
+if(date&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&date>=today)$('date').value=date;
+const urlLang=params.get('lang'),savedLang=localStorage.getItem('shanyraq_lang');
+setLanguage(['kk','ru'].includes(urlLang)?urlLang:['kk','ru'].includes(savedLang)?savedLang:'kk');
+async function loadVenues(){
+ try{
+  if(typeof supabaseClient==='undefined')throw new Error('Supabase configuration missing');
+  const {data,error}=await supabaseClient.from('venues')
+    .select('id,name,description,city,address,price_per_person,capacity,images')
+    .eq('status','approved').order('created_at',{ascending:false});
+  if(error)throw error;
+  venues=data||[];
+ }catch(err){console.error('Venues load failed:',err);loadError=true;}
+ finally{loading=false;render();}
+}
+loadVenues();
+</script>
+<a class="support-link" href="support.html" style="position:fixed;bottom:20px;right:20px;z-index:50;background:#102d29;color:white;padding:13px 18px;border-radius:40px;box-shadow:0 8px 24px #0003;font:700 13px Arial;text-decoration:none">🎧 Support</a></body>
+</html>
