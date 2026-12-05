@@ -400,6 +400,7 @@ footer{
   .cta button{margin-top:18px}
 }
 </style><link rel="stylesheet" href="premium.css">
+<link rel="stylesheet" href="mobile-nav.css">
 </head>
 
 <body>
@@ -703,5 +704,6 @@ function renderLiveVenues(){
 (async()=>{try{const {data,error}=await supabaseClient.from('venues').select('id,name,city,price_per_person,images').eq('status','approved').order('created_at',{ascending:false}).limit(6);if(error)throw error;liveRows=data||[];liveState='ready';}catch{liveState='error';}renderLiveVenues();})();
 </script>
 
-<a class="support-link" href="support.html" style="position:fixed;bottom:20px;right:20px;z-index:50;background:#102d29;color:white;padding:13px 18px;border-radius:40px;box-shadow:0 8px 24px #0003;font:700 13px Arial;text-decoration:none">🎧 Support</a></body>
+<a class="support-link" href="support.html" style="position:fixed;bottom:20px;right:20px;z-index:50;background:#102d29;color:white;padding:13px 18px;border-radius:40px;box-shadow:0 8px 24px #0003;font:700 13px Arial;text-decoration:none">🎧 Support</a><script src="mobile-nav.js"></script>
+</body>
 </html>
