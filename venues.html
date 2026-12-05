@@ -273,7 +273,7 @@ footer{
   </div>
  </div>
 
- <div class="heading">
+<div class="field"><label data-kk="Іс-шара түрі" data-ru="Тип мероприятия">Іс-шара түрі</label><select id="eventFilter"><option value="" data-kk="Барлығы" data-ru="Все">Барлығы</option><option value="wedding" data-kk="Үйлену тойы" data-ru="Свадьба">Үйлену тойы</option><option value="uzatu" data-kk="Қыз ұзату" data-ru="Кыз узату">Қыз ұзату</option><option value="betashar" data-kk="Беташар" data-ru="Беташар">Беташар</option><option value="sundet" data-kk="Сүндет той" data-ru="Сундет той">Сүндет той</option><option value="tusau" data-kk="Тұсаукесер" data-ru="Тусау кесер">Тұсаукесер</option><option value="birthday" data-kk="Туған күн" data-ru="День рождения">Туған күн</option><option value="jubilee" data-kk="Мерейтой" data-ru="Юбилей">Мерейтой</option><option value="corporate" data-kk="Корпоратив" data-ru="Корпоратив">Корпоратив</option><option value="besik" data-kk="Бесік той" data-ru="Бесик той">Бесік той</option><option value="other" data-kk="Басқа іс-шара" data-ru="Другое мероприятие">Басқа іс-шара</option></select></div> <div class="heading">
   <div>
    <h2 data-kk="Тойханалар каталогы"
     data-ru="Каталог банкетных залов">Тойханалар каталогы</h2>
@@ -365,7 +365,7 @@ function render(){
  const city=$('city').value;
  const max=Number($('price').value)||Infinity;
  const guests=Number($('guests').value)||0;
- const filtered=venues.filter(v=>(!city||v.city===city)&&Number(v.price_per_person)<=max&&Number(v.capacity)>=guests&&(!onlySaved||saved.has(v.id)));
+ const filtered=venues.filter(v=>(!$("eventFilter").value||(v.event_types||[]).includes($("eventFilter").value))&&(!city||v.city===city)&&Number(v.price_per_person)<=max&&Number(v.capacity)>=guests&&(!onlySaved||saved.has(v.id)));
  $('count').textContent=loading?t.loading:loadError?t.error:filtered.length+' '+t.found;
  $('cards').innerHTML=filtered.map(v=>{
   const id=escapeHtml(v.id);
@@ -400,7 +400,7 @@ $('cards').addEventListener('click',e=>{
   localStorage.setItem('shanyraq_favs_real',JSON.stringify([...saved]));
   render();
  }
- if(info){location.href='venue.html?id='+encodeURIComponent(info.dataset.detail)+'&lang='+lang;return;}
+ if(info){location.href='venue.html?id='+encodeURIComponent(info.dataset.detail)+'&lang='+lang+'&event='+encodeURIComponent($('eventFilter').value);return;}
  if(book){
   const v=venues.find(v=>v.id===book.dataset.book);
   if(!v)return;
@@ -434,14 +434,14 @@ $('bookingForm').addEventListener('submit',async e=>{
   if(typeof supabaseClient==='undefined')throw Error('Supabase unavailable');
   const {data,error}=await supabaseClient.auth.getUser();
   if(error||!data?.user){feedback.textContent=lang==='ru'?'Сначала войдите в аккаунт.':'Алдымен аккаунтқа кіріңіз.';return;}
-  const {error:insertError}=await supabaseClient.from('bookings').insert({venue_id:selectedVenue.id,client_id:data.user.id,event_date,guest_count,status:'pending'});
+  const {error:insertError}=await supabaseClient.from('bookings').insert({venue_id:selectedVenue.id,client_id:data.user.id,event_date,guest_count,event_type:$('eventFilter').value||null,status:'pending'});
   if(insertError)throw insertError;
   feedback.textContent=lang==='ru'?'Заявка отправлена! Ожидайте решения владельца.':'Өтінім жіберілді! Иесінің жауабын күтіңіз.';
   $('bookingForm').querySelectorAll('input').forEach(input=>input.disabled=true);
  }catch(err){feedback.textContent=(lang==='ru'?'Ошибка: ':'Қате: ')+(err.message||String(err));}
  finally{btn.disabled=false;}
 });
-const params=new URLSearchParams(location.search);
+const params=new URLSearchParams(location.search); $("eventFilter").value=params.get("event")||""; $("eventFilter").onchange=render;
 const city=params.get('city'), date=params.get('date');
 if(city&&[...$('city').options].some(o=>o.value===city))$('city').value=city;
 if(date&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&date>=today)$('date').value=date;
@@ -451,7 +451,7 @@ async function loadVenues(){
  try{
   if(typeof supabaseClient==='undefined')throw new Error('Supabase configuration missing');
   const {data,error}=await supabaseClient.from('venues')
-    .select('id,name,description,city,address,price_per_person,capacity,images')
+    .select('id,name,description,city,address,price_per_person,capacity,images,event_types')
     .eq('status','approved').order('created_at',{ascending:false});
   if(error)throw error;
   venues=data||[];

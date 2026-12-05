@@ -450,7 +450,7 @@ footer{
     Армандаған тойыңызға арналған үздік орындар мен мамандарды бір жерден табыңыз.
   </p>
 
-  <form class="search" id="searchForm">
+  <form class="search" id="searchForm"><div class="field"><label data-kk="Іс-шара түрі" data-ru="Тип мероприятия">Іс-шара түрі</label><select id="eventType"><option value="" data-kk="Барлығы" data-ru="Все">Барлығы</option><option value="wedding" data-kk="Үйлену тойы" data-ru="Свадьба">Үйлену тойы</option><option value="uzatu" data-kk="Қыз ұзату" data-ru="Кыз узату">Қыз ұзату</option><option value="betashar" data-kk="Беташар" data-ru="Беташар">Беташар</option><option value="sundet" data-kk="Сүндет той" data-ru="Сундет той">Сүндет той</option><option value="tusau" data-kk="Тұсаукесер" data-ru="Тусау кесер">Тұсаукесер</option><option value="birthday" data-kk="Туған күн" data-ru="День рождения">Туған күн</option><option value="jubilee" data-kk="Мерейтой" data-ru="Юбилей">Мерейтой</option><option value="corporate" data-kk="Корпоратив" data-ru="Корпоратив">Корпоратив</option><option value="besik" data-kk="Бесік той" data-ru="Бесик той">Бесік той</option><option value="other" data-kk="Басқа іс-шара" data-ru="Другое мероприятие">Басқа іс-шара</option></select></div>
     <div class="field">
       <label data-kk="ҚАЛА" data-ru="ГОРОД">ҚАЛА</label>
       <select id="city">
@@ -679,10 +679,10 @@ document.getElementById("searchForm").addEventListener("submit",e=>{
 
   if(service==="venues"){
     const params=new URLSearchParams({city});
-    if(date) params.set("date",date);
+    if(date) params.set("date",date); if(document.getElementById("eventType").value)params.set("event",document.getElementById("eventType").value);
     location.href="venues.html?"+params.toString();
   }else{
-    const params=new URLSearchParams({city,category:({hosts:"host",photo:"photographer",decor:"decorator"}[service]||service)}); if(date)params.set("date",date); location.href="services.html?"+params;
+    const params=new URLSearchParams({city,category:({hosts:"host",photo:"photographer",decor:"decorator"}[service]||service)}); if(date)params.set("date",date); if(document.getElementById("eventType").value)params.set("event",document.getElementById("eventType").value); location.href="services.html?"+params;
   }
 });
 
