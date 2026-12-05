@@ -401,7 +401,7 @@ footer{
 }
 </style><link rel="stylesheet" href="premium.css">
 <link rel="stylesheet" href="mobile-nav.css">
-</head>
+<link rel="stylesheet" href="stage6.css"></head>
 
 <body>
 <!-- SHANYRAQ FIXED V4: account status and city search -->
@@ -468,6 +468,9 @@ footer{
         <option value="hosts" data-kk="Асабалар" data-ru="Ведущие">Асабалар</option>
         <option value="photo" data-kk="Фотографтар" data-ru="Фотографы">Фотографтар</option>
         <option value="decor" data-kk="Безендіру" data-ru="Оформление">Безендіру</option>
+<option value="videographer" data-kk="Видеографтар" data-ru="Видеографы">Видеографтар</option>
+<option value="dj" data-kk="DJ" data-ru="DJ">DJ</option>
+<option value="music" data-kk="Музыкалық топтар" data-ru="Музыкальные группы">Музыкалық топтар</option>
       </select>
     </div>
 
@@ -490,8 +493,8 @@ footer{
       <small data-kk="Қызметтерді қарау" data-ru="Просмотр услуг">Қызметтерді қарау</small>
     </div>
     <div class="stat">
-      <strong>100%</strong>
-      <small data-kk="Тегін демо" data-ru="Бесплатное демо">Тегін демо</small>
+      <strong>7</strong>
+      <small data-kk="Қызмет санаты" data-ru="Категорий услуг">Қызмет санаты</small>
     </div>
   </div>
 </div>
@@ -531,7 +534,7 @@ footer{
         <p data-kk="Сәнді декорациялар →" data-ru="Стильные декорации →">Сәнді декорациялар →</p>
       </div>
     </a>
-  </div>
+<a href="services.html?category=videographer" class="category cat-extra"><div><h3 data-kk="Видеографтар" data-ru="Видеографы">Видеографтар</h3></div></a><a href="services.html?category=dj" class="category cat-extra"><div><h3 data-kk="DJ" data-ru="DJ">DJ</h3></div></a><a href="services.html?category=music" class="category cat-extra"><div><h3 data-kk="Музыкалық топтар" data-ru="Музыкальные группы">Музыкалық топтар</h3></div></a>  </div>
 </div>
 </section>
 
@@ -679,9 +682,7 @@ document.getElementById("searchForm").addEventListener("submit",e=>{
     if(date) params.set("date",date);
     location.href="venues.html?"+params.toString();
   }else{
-    alert(currentLang==="kk"?
-      "Бұл қызмет келесі кезеңде қосылады.":
-      "Эта услуга появится на следующем этапе.");
+    const params=new URLSearchParams({city,category:({hosts:"host",photo:"photographer",decor:"decorator"}[service]||service)}); if(date)params.set("date",date); location.href="services.html?"+params;
   }
 });
 
